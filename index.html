@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://*.api.radio-browser.info; media-src https:; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; require-trusted-types-for 'script'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101820">
+  <meta name="description" content="Descubra e ouça rádios reais de diferentes países com o Rádio Mundo.">
+  <title>Rádio Mundo — sintonize o mundo</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="#inicio" aria-label="Rádio Mundo, início">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" role="img" aria-label="">
+            <path d="M6 12.5 26 5M8 16h16M11 20h10M14 24h4" />
+            <circle cx="16" cy="16" r="13" />
+          </svg>
+        </span>
+        <span class="brand-name">RÁDIO<span>MUNDO</span></span>
+      </a>
+      <span class="topbar-note"><span class="live-dot"></span> SINTONIA GLOBAL</span>
+    </header>
+
+    <main id="inicio">
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">UMA JANELA PARA O PLANETA</p>
+        <h1 id="page-title">O que está tocando<br><span>do outro lado do mundo?</span></h1>
+        <p class="intro-copy">Cada sintonia é uma descoberta. Encontre uma estação real e viaje pelo som sem sair daqui. Explore os temas cadastrados pelas próprias emissoras e personalize o que deseja ouvir — ou evitar.</p>
+      </section>
+
+      <section class="explorer panel" aria-labelledby="explorer-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">COMECE A EXPLORAR</p>
+            <h2 id="explorer-title">Escolha seu destino</h2>
+          </div>
+          <span class="api-indicator" id="apiIndicator"><span class="indicator-dot"></span><span id="apiIndicatorText">conectando ao diretório</span></span>
+        </div>
+
+        <div class="explore-grid">
+          <div class="random-box">
+            <div class="control-copy">
+              <span class="control-icon" aria-hidden="true">✦</span>
+              <div>
+                <h3>Surpreenda-me</h3>
+                <p>Uma rádio aleatória de qualquer país.</p>
+              </div>
+            </div>
+            <button class="button button-primary" id="randomButton" type="button">
+              <span aria-hidden="true">⤨</span> Sintonizar aleatória
+            </button>
+          </div>
+
+          <div class="country-box">
+            <label for="countrySelect">Ou escolha um país</label>
+            <div class="country-controls">
+              <select id="countrySelect" disabled>
+                <option value="">Carregando países…</option>
+              </select>
+              <button class="button button-secondary" id="countryButton" type="button" disabled>Sintonizar</button>
+            </div>
+            <p class="field-hint" id="countryHint">Carregando países disponíveis…</p>
+          </div>
+        </div>
+
+        <details class="filter-box filter-disclosure" id="filterDetails">
+          <summary class="filter-summary" aria-controls="filterContent">
+            <span class="filter-summary-copy">
+              <span class="eyebrow">SINTONIA PERSONALIZADA</span>
+              <strong>Filtros de descoberta</strong>
+              <small>Temas, idioma e qualidade de áudio</small>
+            </span>
+            <span class="filter-summary-meta" id="filterSummaryStatus">Nenhum filtro ativo</span>
+            <svg class="filter-summary-chevron" viewBox="0 0 20 20" aria-hidden="true"><path d="m4.5 7.5 5.5 5.5 5.5-5.5" /></svg>
+          </summary>
+
+          <div class="filter-content" id="filterContent">
+            <div class="filter-heading">
+              <div>
+                <h3 id="filter-title">Personalize sua sintonia</h3>
+                <p class="filter-intro">Combine os critérios que quiser. Todos são opcionais.</p>
+              </div>
+              <button class="button button-quiet filter-clear" id="clearFiltersButton" type="button">Limpar filtros</button>
+            </div>
+
+            <div class="filter-grid">
+              <div class="filter-group">
+                <label for="includeTagSearch">Quero encontrar</label>
+                <input class="tag-search" id="includeTagSearch" type="search" placeholder="Buscar qualquer tema do catálogo…" autocomplete="off">
+                <div class="tag-entry">
+                  <div class="tag-picker" id="includeTagPicker">
+                    <button class="tag-picker-trigger" id="includeTagTrigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="includeTagList" disabled>
+                      <span id="includeTagLabel">Carregando catálogo de temas…</span>
+                      <svg class="picker-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 5.75 4.5 4.5 4.5-4.5" /></svg>
+                    </button>
+                    <div class="tag-picker-menu" id="includeTagMenu" hidden>
+                      <div class="tag-picker-list" id="includeTagList" role="listbox" aria-label="Temas para incluir" tabindex="0"></div>
+                      <p class="tag-picker-meta" id="includeTagMeta" aria-live="polite"></p>
+                    </div>
+                  </div>
+                  <button class="button button-secondary" id="includeTagButton" type="button" disabled>Incluir</button>
+                </div>
+                <div class="selected-tags" id="includeTagChips" aria-live="polite"></div>
+                <p class="field-hint">A estação precisa ter pelo menos um dos temas selecionados.</p>
+              </div>
+
+              <div class="filter-group filter-group-exclude">
+                <label for="excludeTagSearch">Quero evitar</label>
+                <input class="tag-search" id="excludeTagSearch" type="search" placeholder="Buscar qualquer tema para bloquear…" autocomplete="off">
+                <div class="tag-entry">
+                  <div class="tag-picker" id="excludeTagPicker">
+                    <button class="tag-picker-trigger" id="excludeTagTrigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="excludeTagList" disabled>
+                      <span id="excludeTagLabel">Carregando catálogo de temas…</span>
+                      <svg class="picker-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 5.75 4.5 4.5 4.5-4.5" /></svg>
+                    </button>
+                    <div class="tag-picker-menu" id="excludeTagMenu" hidden>
+                      <div class="tag-picker-list" id="excludeTagList" role="listbox" aria-label="Temas para bloquear" tabindex="0"></div>
+                      <p class="tag-picker-meta" id="excludeTagMeta" aria-live="polite"></p>
+                    </div>
+                  </div>
+                  <button class="button button-secondary" id="excludeTagButton" type="button" disabled>Bloquear</button>
+                </div>
+                <div class="selected-tags" id="excludeTagChips" aria-live="polite"></div>
+                <p class="field-hint">Uma estação com qualquer tema bloqueado será descartada.</p>
+              </div>
+            </div>
+
+            <label class="rare-tag-toggle" for="hideRareTags">
+              <input id="hideRareTags" type="checkbox" checked>
+              <span><strong>Ocultar tópicos pouco cadastrados</strong><small>Esconde temas associados a apenas 1, 2 ou 3 estações. Você pode reexibi-los quando quiser.</small></span>
+            </label>
+
+            <div class="filter-grid filter-extra-grid" aria-label="Filtros adicionais">
+              <div class="filter-group">
+                <label for="languageSelect">Idioma da transmissão</label>
+                <select id="languageSelect" disabled>
+                  <option value="">Carregando idiomas…</option>
+                </select>
+                <p class="field-hint" id="languageHint">Carregando idiomas cadastrados no diretório.</p>
+              </div>
+              <div class="filter-group">
+                <label for="bitrateSelect">Qualidade mínima do áudio</label>
+                <select id="bitrateSelect">
+                  <option value="0">Qualquer qualidade</option>
+                  <option value="64">64 kbps ou mais</option>
+                  <option value="96">96 kbps ou mais</option>
+                  <option value="128">128 kbps ou mais</option>
+                  <option value="192">192 kbps ou mais</option>
+                  <option value="256">256 kbps ou mais</option>
+                  <option value="320">320 kbps ou mais</option>
+                </select>
+                <p class="field-hint">Emissoras sem bitrate cadastrado não entram quando há um mínimo selecionado.</p>
+              </div>
+            </div>
+
+            <details class="shortcut-disclosure">
+              <summary>
+                <span><strong>Atalhos rápidos</strong><small>Gêneros, programação e bloqueios comuns</small></span>
+                <svg class="shortcut-chevron" viewBox="0 0 20 20" aria-hidden="true"><path d="m4.5 7.5 5.5 5.5 5.5-5.5" /></svg>
+              </summary>
+              <div id="shortcutSections" class="shortcut-sections"></div>
+            </details>
+            <p class="filter-note" id="tagHint">Carregando catálogo de temas…</p>
+          </div>
+        </details>
+
+        <div class="loading-row" id="loadingRow" hidden>
+          <span class="spinner" aria-hidden="true"></span>
+          <span id="loadingText">Procurando uma estação…</span>
+        </div>
+      </section>
+
+      <section class="station-section" aria-labelledby="station-section-title">
+        <div class="section-heading station-heading">
+          <div>
+            <p class="eyebrow">SUA DESCOBERTA</p>
+            <h2 id="station-section-title">Estação em sintonia</h2>
+          </div>
+          <div class="station-actions">
+            <button class="button button-secondary" id="backButton" type="button" disabled>
+              <span aria-hidden="true">↶</span> Voltar
+            </button>
+            <button class="button button-quiet" id="nextButton" type="button" disabled>
+              Outra rádio <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+        </div>
+
+        <article class="station-card is-empty" id="stationCard" aria-live="polite">
+          <div class="station-visual" aria-hidden="true">
+            <div class="signal signal-one"></div>
+            <div class="signal signal-two"></div>
+            <div class="signal signal-three"></div>
+            <div class="radio-symbol">
+              <span class="radio-antenna"></span>
+              <span class="radio-face"><span></span><span></span><span></span></span>
+            </div>
+            <span class="visual-caption">WORLDWIDE<br>FREQUENCY</span>
+          </div>
+
+          <div class="station-content">
+            <div class="station-topline">
+              <span class="on-air-label"><span class="live-dot"></span> AGORA NO AR</span>
+              <span class="station-status" id="stationStatus">Aguardando sintonia</span>
+            </div>
+            <h3 id="stationName">Sua próxima descoberta começa aqui.</h3>
+            <p class="station-location" id="stationLocation">Escolha uma estação aleatória ou explore por país.</p>
+            <p class="station-tags" id="stationTags">Estações reais · vários países · novos sons</p>
+
+            <div class="station-details" id="stationDetails">
+              <div><span>IDIOMA</span><strong id="stationLanguage">—</strong></div>
+              <div><span>FORMATO</span><strong id="stationCodec">—</strong></div>
+              <div><span>QUALIDADE</span><strong id="stationBitrate">—</strong></div>
+            </div>
+
+            <div class="player-area">
+              <audio id="audioPlayer" controls preload="none" aria-label="Player da estação selecionada"></audio>
+              <p class="player-hint" id="playerHint">O áudio começa quando uma estação é selecionada. Algumas emissoras podem estar temporariamente fora do ar.</p>
+            </div>
+
+            <a class="station-homepage" id="stationHomepage" target="_blank" rel="noopener noreferrer nofollow" referrerpolicy="no-referrer" hidden>Visitar site da emissora ↗</a>
+            <p class="player-hint" id="stationHomepageHint" hidden>Site externo, fora do controle do Rádio Mundo. Se ele pedir usuário e senha, clique em Cancelar e não digite nada.</p>
+          </div>
+        </article>
+
+        <div class="feedback" id="feedback" role="status" aria-live="polite">
+          <span class="feedback-icon" aria-hidden="true">◎</span>
+          <span id="feedbackText">Pronto para descobrir uma rádio? Comece pela sintonia aleatória.</span>
+        </div>
+      </section>
+
+      <section class="about-grid" aria-label="Sobre a experiência">
+        <article class="about-card">
+          <span class="about-number">01</span>
+          <h3>Estações reais</h3>
+          <p>O catálogo reúne transmissões de emissoras e projetos independentes do mundo todo.</p>
+        </article>
+        <article class="about-card">
+          <span class="about-number">02</span>
+          <h3>Descoberta contínua</h3>
+          <p>Volte para uma descoberta anterior ou explore novos países e estações.</p>
+        </article>
+        <article class="about-card">
+          <span class="about-number">03</span>
+          <h3>Sem cadastro</h3>
+          <p>Não criamos conta, não pedimos dados pessoais e não salvamos histórico em servidor.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Dados de estações fornecidos pelo <a href="https://www.radio-browser.info/" target="_blank" rel="noopener noreferrer">Radio Browser</a>.</p>
+      <p class="footer-note">As transmissões são mantidas pelas próprias emissoras. Disponibilidade, conteúdo e qualidade podem variar.</p>
+      <p class="footer-note">Privacidade: este site não usa cookies, contas nem rastreadores próprios. Ao tocar uma estação, o servidor da emissora e o Radio Browser recebem seu endereço IP, como em qualquer acesso a um site; o provedor que hospeda esta página também pode registrar acessos.</p>
+    </footer>
+  </div>
+</body>
+</html>
